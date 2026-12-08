@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyNear – find a study partner nearby</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Study<span>Near</span></h1><nav id="nav" hidden>
+  <button data-tab="nearby">Nearby</button><button data-tab="requests">Requests</button><button data-tab="profile">Profile</button><button id="logout">Log out</button></nav></header>
+<main>
+<div id="toast" hidden></div>
+
+<section id="auth" class="card">
+  <h2>Sign in with your school e-mail</h2>
+  <p class="muted">Only university e-mails (e.g. name@school.edu.tr) are accepted. We never show your contact before you accept a request.</p>
+  <input id="email" type="email" placeholder="school e-mail" autocomplete="email">
+  <input id="password" type="password" placeholder="password (min 6)" autocomplete="current-password">
+  <div class="row"><button id="login">Log in</button><button id="signup" class="alt">Sign up</button></div>
+  <p class="muted small">By signing up you accept the privacy notice (KVKK): we store only your name, department, courses and the place names you enter. No GPS is collected.</p>
+</section>
+
+<section id="verify" class="card" hidden>
+  <h2>Verify your e-mail</h2>
+  <p>We sent a link to your school e-mail. Click it, then press the button.</p>
+  <button id="checkVerified">I verified</button> <button id="resend" class="alt">Resend</button>
+</section>
+
+<section id="tab-profile" class="card" hidden>
+  <h2>Profile</h2>
+  <input id="pName" placeholder="First name (shown to others)">
+  <input id="pDept" placeholder="Department (e.g. Industrial Engineering)">
+  <input id="pCourses" placeholder="Courses you study, comma separated">
+  <input id="pContact" placeholder="Contact (Instagram / WhatsApp) – shown only after you accept">
+  <button id="saveProfile">Save</button>
+</section>
+
+<section id="tab-nearby" hidden>
+  <div class="card">
+    <h2>I'm studying now</h2>
+    <input id="cPlace" placeholder="Place (e.g. Library 2nd floor, Cafe X)">
+    <input id="cCourse" placeholder="Course / topic">
+    <select id="cMinutes"><option value="60">1 hour</option><option value="120" selected>2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option></select>
+    <div class="row"><button id="checkin">Check in</button><button id="checkout" class="alt" hidden>End my session</button></div>
+  </div>
+  <div class="card">
+    <h2>Who is studying nearby</h2>
+    <div class="row"><input id="fCourse" placeholder="Filter: course"><input id="fPlace" placeholder="Filter: place"></div>
+    <div class="row"><button id="aiSuggest" class="alt">✨ AI suggestions</button></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="tab-requests" hidden>
+  <div class="card"><h2>Study plan (AI)</h2><input id="planCourse" placeholder="Course / topic"><select id="planMin"><option>60</option><option selected>90</option><option>120</option></select><button id="planBtn" class="alt">✨ Create plan + questions</button><pre id="planOut" hidden></pre></div>
+  <div class="card"><h2>Incoming</h2><div id="incoming"></div></div>
+  <div class="card"><h2>Sent / Accepted</h2><div id="outgoing"></div></div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
